@@ -1,6 +1,9 @@
 package co.com.techskill.lab2.library.service.dummy;
 
+import co.com.techskill.lab2.library.config.PetitionMapper;
+import co.com.techskill.lab2.library.config.PetitionMapperImpl;
 import co.com.techskill.lab2.library.domain.dto.PetitionDTO;
+import co.com.techskill.lab2.library.domain.entity.Petition;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
@@ -12,6 +15,8 @@ import java.util.List;
 @Service
 public class PetitionService {
     private final List<PetitionDTO> petitions = new ArrayList<>();
+    private final PetitionMapper petitionMapper;
+
 
     public PetitionService(){
         petitions.add(new PetitionDTO("09c09cc8-b", "LEND", 5, "6600ab76-3", LocalDate.parse("2025-07-25")));
@@ -34,6 +39,7 @@ public class PetitionService {
         petitions.add(new PetitionDTO("0ff09c9e-5", "LEND", 6, "11b553eb-b", LocalDate.parse("2025-07-25")));
         petitions.add(new PetitionDTO("86084e60-e", "RETURN", 7, "11b553eb-b", LocalDate.parse("2025-07-25")));
         petitions.add(new PetitionDTO("742330cf-0", "LEND", 6, "12a13228-0", LocalDate.parse("2025-07-25")));
+        petitionMapper = new PetitionMapperImpl();
     }
 
     public Flux<PetitionDTO> dummyFindAll(){
@@ -47,6 +53,13 @@ public class PetitionService {
                         .findFirst()
         );
     }
+
+    public Mono<PetitionDTO> save(Petition petition){
+        var petitionDTO = petitionMapper.toDTO(petition);
+        petitions.add(petitionDTO);
+        return Mono.justOrEmpty(petitionDTO);
+    }
+
 
     //TO - DO: Challenge #1
 }

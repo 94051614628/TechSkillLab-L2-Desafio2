@@ -45,4 +45,9 @@ public class PetitionResource {
     public Flux<String> checkPetitions(@RequestBody PetitionDTO petitionDTO) {
         return petitionService.checkPriorities(petitionDTO);
     }
+
+    @PostMapping("/check")
+    public Flux<String> checkPetitions(){
+        return petitionService.processPetitions();
+    }
 }

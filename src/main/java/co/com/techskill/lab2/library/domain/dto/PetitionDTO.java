@@ -71,4 +71,15 @@ public class PetitionDTO {
     public void setSentAt(LocalDate sentAt) {
         this.sentAt = sentAt;
     }
+
+    @Override
+    public String toString() {
+        return "PetitionDTO{" +
+                "petitionId='" + petitionId + '\'' +
+                ", type='" + type + '\'' +
+                ", priority=" + priority +
+                ", bookId='" + bookId + '\'' +
+                ", sentAt=" + sentAt +
+                '}';
+    }
 }

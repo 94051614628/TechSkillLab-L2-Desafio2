@@ -13,5 +13,6 @@ public interface IPetitionService {
     //TO-DO
     Flux<String> processPetition(PetitionDTO petitionDTO);
     Mono<String> simulateIntermittency(PetitionDTO petitionDTO);
+    Flux<String> processPetitions();
 
 }
